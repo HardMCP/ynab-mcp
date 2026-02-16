@@ -1,0 +1,43 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/budgets/[^/]+/accounts"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "data": {
+        "accounts": [
+          {
+            "id": "acct-1",
+            "name": "Checking",
+            "type": "checking",
+            "on_budget": true,
+            "closed": false,
+            "deleted": false,
+            "balance": 500000,
+            "cleared_balance": 450000,
+            "uncleared_balance": 50000,
+            "note": null,
+            "transfer_payee_id": "tp-1"
+          },
+          {
+            "id": "acct-2",
+            "name": "Credit Card",
+            "type": "creditCard",
+            "on_budget": true,
+            "closed": false,
+            "deleted": false,
+            "balance": -150000,
+            "cleared_balance": -140000,
+            "uncleared_balance": -10000,
+            "note": null,
+            "transfer_payee_id": "tp-2"
+          }
+        ],
+        "server_knowledge": 100
+      }
+    }
+  }
+}

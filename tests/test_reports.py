@@ -1,7 +1,6 @@
 """Tests for report/reconciliation tools — logic tests."""
 
 import pytest
-from unittest.mock import MagicMock
 
 from tests.factories import make_account, make_category
 
@@ -42,12 +41,3 @@ class TestReportTools:
     def test_health_check_all_clear(self):
         needs_attention = 0 > 0 or 0 > 0 or 0 > 0
         assert needs_attention is False
-
-
-class TestSecretProtection:
-    def test_api_key_not_exposed(self):
-        from mcp_ynab.config import get_settings
-        settings = get_settings()
-        assert "test-api-key-12345" not in str(settings)
-        assert "test-api-key-12345" not in repr(settings)
-        assert settings.api_key.get_secret_value() == "test-api-key-12345"

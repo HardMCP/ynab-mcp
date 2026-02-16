@@ -1,26 +1,22 @@
-"""Tests for budget tools — mock SDK calls."""
+"""Tests for budget models."""
 
-import pytest
-from unittest.mock import MagicMock
-
-
-def _mock_budget(id="b1", name="My Budget"):
-    b = MagicMock()
-    b.id = id
-    b.name = name
-    b.last_modified_on = "2026-02-15"
-    b.accounts = []
-    return b
+from mcp_ynab.models.budgets import Budget
 
 
-class TestBudgetTools:
-    def test_budget_attributes(self):
-        b = _mock_budget()
+class TestBudgetModel:
+    def test_from_api(self):
+        b = Budget.from_api({
+            "id": "b1",
+            "name": "My Budget",
+            "last_modified_on": "2026-02-15",
+            "date_format": {"format": "MM/DD/YYYY"},
+            "currency_format": {"iso_code": "USD"},
+        })
         assert b.id == "b1"
         assert b.name == "My Budget"
-        assert b.last_modified_on == "2026-02-15"
+        assert b.currency_format == "USD"
 
-    def test_multiple_budgets(self):
-        budgets = [_mock_budget(), _mock_budget(id="b2", name="Other")]
-        assert len(budgets) == 2
-        assert budgets[1].name == "Other"
+    def test_minimal(self):
+        b = Budget.from_api({"id": "b1", "name": "Test"})
+        assert b.name == "Test"
+        assert b.currency_format is None

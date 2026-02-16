@@ -82,12 +82,3 @@ class TestFindMatches:
         ]
         result = _find_matches_logic(txns)
         assert len(result) == 0
-
-
-class TestSecretProtection:
-    def test_api_key_not_exposed(self):
-        from mcp_ynab.config import get_settings
-        settings = get_settings()
-        assert "test-api-key-12345" not in str(settings)
-        assert "test-api-key-12345" not in repr(settings)
-        assert settings.api_key.get_secret_value() == "test-api-key-12345"

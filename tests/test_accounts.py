@@ -1,45 +1,28 @@
-"""Tests for account tools — mock SDK calls."""
-
-import pytest
-from unittest.mock import MagicMock, patch
+"""Tests for account models and logic."""
 
 from tests.factories import make_account
+from mcp_ynab.models.accounts import Account
 
 
-def _mock_account(**overrides):
-    data = make_account(**overrides)
-    m = MagicMock()
-    for k, v in data.items():
-        setattr(m, k, v)
-    return m
+class TestAccountModel:
+    def test_from_api(self):
+        a = Account.from_api(make_account())
+        assert a.id == "acct-1"
+        assert a.name == "Checking"
+        assert a.balance == 500.0
+        assert a.cleared_balance == 450.0
+        assert a.uncleared_balance == 50.0
 
+    def test_from_api_credit_card(self):
+        a = Account.from_api(make_account(id="a2", name="Visa", type="creditCard", balance=-150000))
+        assert a.balance == -150.0
+        assert a.type == "creditCard"
 
-class TestAccountTools:
-    @pytest.mark.asyncio
-    async def test_list_accounts(self):
-        mock_resp = MagicMock()
-        mock_resp.data.accounts = [
-            _mock_account(),
-            _mock_account(id="acct-2", name="Savings", deleted=True),
+    def test_filter_deleted(self):
+        accounts = [
+            make_account(),
+            make_account(id="a2", name="Old", deleted=True),
         ]
-
-        with patch("mcp_ynab.tools.accounts.accounts_api") as mock_api_fn:
-            mock_api_fn.return_value.get_accounts.return_value = mock_resp
-            api = mock_api_fn()
-            result = api.get_accounts("test-budget-id")
-            assert len(result.data.accounts) == 2
-            # Tool would filter deleted, but SDK returns all
-            non_deleted = [a for a in result.data.accounts if not a.deleted]
-            assert len(non_deleted) == 1
-
-    @pytest.mark.asyncio
-    async def test_get_account(self):
-        mock_resp = MagicMock()
-        mock_resp.data.account = _mock_account()
-
-        with patch("mcp_ynab.tools.accounts.accounts_api") as mock_api_fn:
-            mock_api_fn.return_value.get_account_by_id.return_value = mock_resp
-            api = mock_api_fn()
-            result = api.get_account_by_id("test-budget-id", "acct-1")
-            assert result.data.account.name == "Checking"
-            assert result.data.account.balance == 500000
+        active = [a for a in accounts if not a["deleted"]]
+        assert len(active) == 1
+        assert active[0]["name"] == "Checking"

@@ -1,0 +1,49 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/budgets/[^/]+/categories"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "data": {
+        "category_groups": [
+          {
+            "id": "grp-1",
+            "name": "Immediate Obligations",
+            "hidden": false,
+            "deleted": false,
+            "categories": [
+              {
+                "id": "cat-1",
+                "category_group_id": "grp-1",
+                "name": "Groceries",
+                "hidden": false,
+                "deleted": false,
+                "budgeted": 300000,
+                "activity": -150000,
+                "balance": 150000,
+                "goal_type": null,
+                "goal_target": null
+              },
+              {
+                "id": "cat-2",
+                "category_group_id": "grp-1",
+                "name": "Rent",
+                "hidden": false,
+                "deleted": false,
+                "budgeted": 1200000,
+                "activity": -1200000,
+                "balance": 0,
+                "goal_type": "TB",
+                "goal_target": 1200000
+              }
+            ]
+          }
+        ],
+        "server_knowledge": 100
+      }
+    }
+  }
+}

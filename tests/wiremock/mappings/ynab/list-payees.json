@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/budgets/[^/]+/payees"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "data": {
+        "payees": [
+          { "id": "payee-1", "name": "Grocery Store", "transfer_account_id": null, "deleted": false },
+          { "id": "payee-2", "name": "Gas Station", "transfer_account_id": null, "deleted": false }
+        ],
+        "server_knowledge": 100
+      }
+    }
+  }
+}

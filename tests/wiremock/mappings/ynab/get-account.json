@@ -1,0 +1,27 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/budgets/[^/]+/accounts/[^/]+"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "data": {
+        "account": {
+          "id": "acct-1",
+          "name": "Checking",
+          "type": "checking",
+          "on_budget": true,
+          "closed": false,
+          "deleted": false,
+          "balance": 500000,
+          "cleared_balance": 450000,
+          "uncleared_balance": 50000,
+          "note": null,
+          "transfer_payee_id": "tp-1"
+        }
+      }
+    }
+  }
+}

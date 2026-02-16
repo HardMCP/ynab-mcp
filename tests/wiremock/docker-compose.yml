@@ -1,0 +1,9 @@
+services:
+  ynab-mock:
+    image: wiremock/wiremock:latest
+    ports:
+      - "${WIREMOCK_PORT:-8183}:8080"
+    volumes:
+      - ./mappings/ynab:/home/wiremock/mappings
+      - ./__files/ynab:/home/wiremock/__files
+    command: ["--verbose"]

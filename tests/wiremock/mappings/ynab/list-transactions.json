@@ -1,0 +1,55 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/budgets/[^/]+/transactions"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "data": {
+        "transactions": [
+          {
+            "id": "txn-1",
+            "date": "2026-02-10",
+            "amount": -25000,
+            "payee_id": "payee-1",
+            "payee_name": "Grocery Store",
+            "category_id": "cat-1",
+            "category_name": "Groceries",
+            "memo": null,
+            "cleared": "cleared",
+            "approved": true,
+            "flag_color": null,
+            "account_id": "acct-1",
+            "account_name": "Checking",
+            "transfer_account_id": null,
+            "import_id": null,
+            "deleted": false,
+            "subtransactions": []
+          },
+          {
+            "id": "txn-2",
+            "date": "2026-02-11",
+            "amount": -50000,
+            "payee_id": "payee-2",
+            "payee_name": "Gas Station",
+            "category_id": "cat-2",
+            "category_name": "Transportation",
+            "memo": "Fill up",
+            "cleared": "uncleared",
+            "approved": true,
+            "flag_color": null,
+            "account_id": "acct-1",
+            "account_name": "Checking",
+            "transfer_account_id": null,
+            "import_id": "YNAB:-50000:2026-02-11:1",
+            "deleted": false,
+            "subtransactions": []
+          }
+        ],
+        "server_knowledge": 100
+      }
+    }
+  }
+}
