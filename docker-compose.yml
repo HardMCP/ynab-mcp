@@ -1,0 +1,10 @@
+services:
+  mcp-ynab:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import mcp_ynab"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

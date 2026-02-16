@@ -1,0 +1,7 @@
+services:
+  mcp-ynab:
+    build: .
+    env_file: .env
+    environment:
+      - TESTING=1
+    command: ["python", "-m", "pytest", "tests/"]
