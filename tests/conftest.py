@@ -11,7 +11,7 @@ import pytest
 from mcp_ynab.config import _clients
 from mcp_ynab.clients.ynab import _request_timestamps
 
-# WireMock URL (matches docker-compose.yml)
+# WireMock URL (matches compose.yaml)
 WIREMOCK_URL = os.getenv("WIREMOCK_URL", "http://localhost:8183")
 
 
