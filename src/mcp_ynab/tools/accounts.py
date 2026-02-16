@@ -38,4 +38,4 @@ def register(mcp: FastMCP) -> None:
         bid = budget_id or client.budget_id
         api = client.accounts_api()
         resp = await client.run_sync(api.get_account_by_id, bid, account_id)
-        return Account.from_sdk(resp.data.account).to_text()
+        return str(Account.from_sdk(resp.data.account))

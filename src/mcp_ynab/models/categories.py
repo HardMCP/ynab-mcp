@@ -1,10 +1,11 @@
 """Category models."""
 
 from __future__ import annotations
-from pydantic import BaseModel
+
+from mcp_ynab.models.base import MCPBaseModel
 
 
-class Category(BaseModel):
+class Category(MCPBaseModel):
     id: str
     name: str
     group_name: str = ""
@@ -40,25 +41,7 @@ class Category(BaseModel):
             goal_target=c.goal_target / 1000 if c.goal_target else None,
         )
 
-    def to_text(self) -> str:
-        lines = [
-            "===",
-            f"id: {self.id}",
-            f"name: {self.name}",
-            f"group: {self.group_name}",
-            f"budgeted: ${self.budgeted:.2f}",
-            f"activity: ${self.activity:.2f}",
-            f"balance: ${self.balance:.2f}",
-        ]
-        if self.goal_type:
-            lines.append(f"goal: {self.goal_type}")
-            if self.goal_target is not None:
-                lines.append(f"goal_target: ${self.goal_target:.2f}")
-        lines.append("===")
-        return "\n".join(lines)
-
-
-class CategoryGroup(BaseModel):
+class CategoryGroup(MCPBaseModel):
     id: str
     name: str
     categories: list[Category] = []
@@ -72,18 +55,7 @@ class CategoryGroup(BaseModel):
         ]
         return cls(id=g.id, name=g.name, categories=cats)
 
-    def to_text(self) -> str:
-        lines = [f"=== {self.name} ==="]
-        for c in self.categories:
-            lines.append(f"  {c.name}: ${c.balance:.2f} (budgeted ${c.budgeted:.2f}, activity ${c.activity:.2f})")
-        lines.append("===")
-        return "\n".join(lines)
-
-
-class CategorySummary(BaseModel):
+class CategorySummary(MCPBaseModel):
     name: str
     group_name: str = ""
     balance: float = 0.0  # dollars
-
-    def to_text(self) -> str:
-        return f"{self.group_name}/{self.name}: ${self.balance:.2f}"

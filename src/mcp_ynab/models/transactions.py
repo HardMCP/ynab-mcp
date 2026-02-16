@@ -1,10 +1,11 @@
 """Transaction models."""
 
 from __future__ import annotations
-from pydantic import BaseModel
+
+from mcp_ynab.models.base import MCPBaseModel
 
 
-class SubTransaction(BaseModel):
+class SubTransaction(MCPBaseModel):
     id: str
     amount: float  # dollars
     payee_name: str = ""
@@ -31,16 +32,7 @@ class SubTransaction(BaseModel):
             memo=s.memo or "",
         )
 
-    def to_text(self) -> str:
-        lines = [
-            f"  sub: ${self.amount:.2f} | {self.payee_name or 'no payee'} | {self.category_name or 'no category'}",
-        ]
-        if self.memo:
-            lines.append(f"    memo: {self.memo}")
-        return "\n".join(lines)
-
-
-class Transaction(BaseModel):
+class Transaction(MCPBaseModel):
     id: str
     date: str
     amount: float  # dollars
@@ -93,31 +85,7 @@ class Transaction(BaseModel):
             subtransactions=[SubTransaction.from_sdk(s) for s in (t.subtransactions or [])],
         )
 
-    def to_text(self) -> str:
-        lines = [
-            "===",
-            f"id: {self.id}",
-            f"date: {self.date}",
-            f"amount: ${self.amount:.2f}",
-            f"payee: {self.payee_name}",
-            f"category: {self.category_name}",
-            f"account: {self.account_name}",
-            f"cleared: {self.cleared}",
-        ]
-        if self.flag_color:
-            lines.append(f"flag: {self.flag_color}")
-        lines.append("---")
-        if self.memo:
-            lines.append(self.memo)
-        else:
-            lines.append("no memo")
-        for sub in self.subtransactions:
-            lines.append(sub.to_text())
-        lines.append("===")
-        return "\n".join(lines)
-
-
-class TransactionSummary(BaseModel):
+class TransactionSummary(MCPBaseModel):
     id: str
     date: str
     amount: float  # dollars
@@ -133,56 +101,13 @@ class TransactionSummary(BaseModel):
             cleared=t.cleared,
         )
 
-    def to_text(self) -> str:
-        return f"{self.date} | ${self.amount:.2f} | {self.payee_name} | {self.category_name} | {self.cleared}"
-
-
-class DuplicateMatch(BaseModel):
+class DuplicateMatch(MCPBaseModel):
     transaction1: Transaction
     transaction2: Transaction
     reason: str = "Same amount, close dates, similar payee"
 
-    def to_text(self) -> str:
-        lines = [
-            "===",
-            "DUPLICATE MATCH",
-            f"reason: {self.reason}",
-            "--- txn 1 ---",
-            f"id: {self.transaction1.id}",
-            f"date: {self.transaction1.date}",
-            f"amount: ${self.transaction1.amount:.2f}",
-            f"payee: {self.transaction1.payee_name}",
-            "--- txn 2 ---",
-            f"id: {self.transaction2.id}",
-            f"date: {self.transaction2.date}",
-            f"amount: ${self.transaction2.amount:.2f}",
-            f"payee: {self.transaction2.payee_name}",
-            "recommendation: Match these two",
-            "===",
-        ]
-        return "\n".join(lines)
-
-
-class ReconciliationBreak(BaseModel):
+class ReconciliationBreak(MCPBaseModel):
     transaction: Transaction
     break_type: str
     recommendation: str
     matched_transaction: Transaction | None = None
-
-    def to_text(self) -> str:
-        t = self.transaction
-        lines = [
-            "===",
-            f"break_type: {self.break_type}",
-            f"id: {t.id}",
-            f"date: {t.date}",
-            f"amount: ${t.amount:.2f}",
-            f"payee: {t.payee_name}",
-            f"recommendation: {self.recommendation}",
-        ]
-        if self.matched_transaction:
-            m = self.matched_transaction
-            lines.append(f"matched_id: {m.id}")
-            lines.append(f"matched_payee: {m.payee_name}")
-        lines.append("===")
-        return "\n".join(lines)

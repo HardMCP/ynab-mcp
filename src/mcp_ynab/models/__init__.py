@@ -1,3 +1,4 @@
+from mcp_ynab.models.base import MCPBaseModel
 """Pydantic models for YNAB data with structured text output."""
 
 from mcp_ynab.models.budgets import Budget, BudgetSettings

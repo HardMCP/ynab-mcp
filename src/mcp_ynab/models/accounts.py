@@ -1,10 +1,11 @@
 """Account models."""
 
 from __future__ import annotations
-from pydantic import BaseModel
+
+from mcp_ynab.models.base import MCPBaseModel
 
 
-class Account(BaseModel):
+class Account(MCPBaseModel):
     id: str
     name: str
     type: str
@@ -43,26 +44,7 @@ class Account(BaseModel):
             note=a.note,
         )
 
-    def to_text(self) -> str:
-        lines = [
-            "===",
-            f"id: {self.id}",
-            f"name: {self.name}",
-            f"type: {self.type}",
-            f"balance: ${self.balance:.2f}",
-            f"cleared: ${self.cleared_balance:.2f}",
-            f"uncleared: ${self.uncleared_balance:.2f}",
-            f"on_budget: {self.on_budget}",
-            f"closed: {self.closed}",
-        ]
-        if self.note:
-            lines.append("---")
-            lines.append(self.note)
-        lines.append("===")
-        return "\n".join(lines)
-
-
-class AccountSummary(BaseModel):
+class AccountSummary(MCPBaseModel):
     id: str
     name: str
     type: str
@@ -71,6 +53,3 @@ class AccountSummary(BaseModel):
     @classmethod
     def from_sdk(cls, a) -> AccountSummary:
         return cls(id=a.id, name=a.name, type=a.type, balance=a.balance / 1000)
-
-    def to_text(self) -> str:
-        return f"{self.name} ({self.type}): ${self.balance:.2f}"

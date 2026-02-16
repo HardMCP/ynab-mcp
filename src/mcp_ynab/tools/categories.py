@@ -49,7 +49,7 @@ def register(mcp: FastMCP) -> None:
         api = client.categories_api()
         m = month or date.today().replace(day=1).isoformat()
         resp = await client.run_sync(api.get_month_category_by_id, bid, m, category_id)
-        return Category.from_sdk(resp.data.category).to_text()
+        return str(Category.from_sdk(resp.data.category))
 
     @mcp.tool()
     async def get_available(budget_id: str = "", provider: str = "") -> str:
@@ -126,4 +126,4 @@ def register(mcp: FastMCP) -> None:
             category=ynab.SaveMonthCategory(budgeted=dollars_to_milliunits(budgeted))
         )
         resp = await client.run_sync(api.update_month_category, bid, m, category_id, wrapper)
-        return Category.from_sdk(resp.data.category).to_text()
+        return str(Category.from_sdk(resp.data.category))

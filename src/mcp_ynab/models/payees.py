@@ -1,10 +1,11 @@
 """Payee models."""
 
 from __future__ import annotations
-from pydantic import BaseModel
+
+from mcp_ynab.models.base import MCPBaseModel
 
 
-class Payee(BaseModel):
+class Payee(MCPBaseModel):
     id: str
     name: str
     transfer_account_id: str | None = None
@@ -24,9 +25,3 @@ class Payee(BaseModel):
             name=p.name or "",
             transfer_account_id=p.transfer_account_id if hasattr(p, "transfer_account_id") else None,
         )
-
-    def to_text(self) -> str:
-        lines = [f"{self.id}: {self.name}"]
-        if self.transfer_account_id:
-            lines[0] += f" (transfer: {self.transfer_account_id})"
-        return lines[0]

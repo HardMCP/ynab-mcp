@@ -1,10 +1,11 @@
 """Budget models."""
 
 from __future__ import annotations
-from pydantic import BaseModel
+
+from mcp_ynab.models.base import MCPBaseModel
 
 
-class Budget(BaseModel):
+class Budget(MCPBaseModel):
     id: str
     name: str
     last_modified_on: str | None = None
@@ -35,20 +36,7 @@ class Budget(BaseModel):
             date_format=df.format if df else None,
         )
 
-    def to_text(self) -> str:
-        lines = [
-            "===",
-            f"id: {self.id}",
-            f"name: {self.name}",
-            f"last_modified: {self.last_modified_on or 'unknown'}",
-        ]
-        if self.currency_format:
-            lines.append(f"currency: {self.currency_format}")
-        lines.append("===")
-        return "\n".join(lines)
-
-
-class BudgetSettings(BaseModel):
+class BudgetSettings(MCPBaseModel):
     currency_format: str | None = None
     date_format: str | None = None
 
@@ -60,12 +48,3 @@ class BudgetSettings(BaseModel):
             currency_format=cf.iso_code if cf else None,
             date_format=df.format if df else None,
         )
-
-    def to_text(self) -> str:
-        lines = [
-            "===",
-            f"currency: {self.currency_format or 'unknown'}",
-            f"date_format: {self.date_format or 'unknown'}",
-            "===",
-        ]
-        return "\n".join(lines)

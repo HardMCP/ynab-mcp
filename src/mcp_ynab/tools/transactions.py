@@ -165,7 +165,7 @@ def register(mcp: FastMCP) -> None:
         bid = budget_id or client.budget_id
         api = client.transactions_api()
         resp = await client.run_sync(api.get_transaction_by_id, bid, transaction_id)
-        return Transaction.from_sdk(resp.data.transaction).to_text()
+        return str(Transaction.from_sdk(resp.data.transaction))
 
     @mcp.tool()
     async def create_transaction(
@@ -220,7 +220,7 @@ def register(mcp: FastMCP) -> None:
             transaction=ynab.NewTransaction(**txn_data)
         )
         resp = await client.run_sync(api.create_transaction, bid, wrapper)
-        return Transaction.from_sdk(resp.data.transaction).to_text()
+        return str(Transaction.from_sdk(resp.data.transaction))
 
     @mcp.tool()
     async def update_transaction(
@@ -280,7 +280,7 @@ def register(mcp: FastMCP) -> None:
             transaction=ynab.SaveTransactionWithOptionalFields(**txn_data)
         )
         resp = await client.run_sync(api.update_transaction, bid, transaction_id, wrapper)
-        return Transaction.from_sdk(resp.data.transaction).to_text()
+        return str(Transaction.from_sdk(resp.data.transaction))
 
     @mcp.tool()
     async def list_pending(budget_id: str = "", provider: str = "") -> str:

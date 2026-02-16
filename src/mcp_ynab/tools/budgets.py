@@ -35,7 +35,7 @@ def register(mcp: FastMCP) -> None:
         bid = budget_id or client.budget_id
         api = client.budgets_api()
         resp = await client.run_sync(api.get_budget_by_id, bid)
-        return Budget.from_sdk(resp.data.budget).to_text()
+        return str(Budget.from_sdk(resp.data.budget))
 
     @mcp.tool()
     async def get_budget_settings(budget_id: str = "", provider: str = "") -> str:
@@ -49,4 +49,4 @@ def register(mcp: FastMCP) -> None:
         bid = budget_id or client.budget_id
         api = client.budgets_api()
         resp = await client.run_sync(api.get_budget_settings_by_id, bid)
-        return BudgetSettings.from_sdk(resp.data.settings).to_text()
+        return str(BudgetSettings.from_sdk(resp.data.settings))

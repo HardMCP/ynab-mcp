@@ -35,7 +35,7 @@ def register(mcp: FastMCP) -> None:
             if not a.deleted and not a.closed and a.type in _DEBT_TYPES:
                 debt_accounts.append(DebtAccount(name=a.name, balance=a.balance / 1000))
         total = sum(da.balance for da in debt_accounts)
-        return DebtSummary(accounts=debt_accounts, total_debt=total).to_text()
+        return DebtSummary(accounts=debt_accounts, total_debt=total)
 
     @mcp.tool()
     async def get_summary(budget_id: str = "", provider: str = "") -> str:
@@ -74,7 +74,7 @@ def register(mcp: FastMCP) -> None:
             total_available=milliunits_to_dollars(total_available),
             total_debt=milliunits_to_dollars(total_debt),
             overspent_count=overspent_count,
-        ).to_text()
+        )
 
     @mcp.tool()
     async def health_check(budget_id: str = "", provider: str = "") -> str:
@@ -119,7 +119,7 @@ def register(mcp: FastMCP) -> None:
             uncategorized_count=len(uncategorized),
             overspent_count=len(overspent_issues),
             issues=issues,
-        ).to_text()
+        )
 
     @mcp.tool()
     async def daily_report(budget_id: str = "", provider: str = "") -> str:
@@ -201,4 +201,4 @@ def register(mcp: FastMCP) -> None:
             overspent_categories=overspent,
             breaks=breaks,
             summary=summary,
-        ).to_text()
+        )

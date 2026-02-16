@@ -39,7 +39,7 @@ def register(mcp: FastMCP) -> None:
         bid = budget_id or client.budget_id
         api = client.payees_api()
         resp = await client.run_sync(api.get_payee_by_id, bid, payee_id)
-        return Payee.from_sdk(resp.data.payee).to_text()
+        return str(Payee.from_sdk(resp.data.payee))
 
     @mcp.tool()
     async def list_payee_transactions(payee_id: str, since_date: str = "", budget_id: str = "", provider: str = "") -> str:
