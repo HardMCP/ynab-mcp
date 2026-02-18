@@ -1,21 +1,19 @@
-FROM python:3.13-slim AS base
-
-RUN pip install uv
+FROM python:3.13-slim
 
 WORKDIR /app
 
-FROM base AS deps
-COPY pyproject.toml uv.lock* ./
-RUN uv sync --no-dev --no-install-project
+# Install production dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-FROM base AS runtime
-COPY --from=deps /app/.venv /app/.venv
+# Copy application source
 COPY src/ src/
-COPY pyproject.toml .
 
-RUN useradd -r -s /bin/false mcpuser
-USER mcpuser
+# Runtime configuration
+ENV MCP_TRANSPORT=sse
+ENV MCP_HOST=0.0.0.0
+ENV MCP_PORT=8000
 
-ENV PATH="/app/.venv/bin:$PATH"
+EXPOSE 8000
 
-ENTRYPOINT ["python", "-m", "mcp_ynab.server"]
+CMD ["mcp-ynab"]
